@@ -1,0 +1,26 @@
+const { v2: cloudinary } = require('cloudinary');
+const { CloudinaryStorage } = require('@fluidjs/multer-cloudinary');
+
+
+
+cloudinary.config({
+    cloud_name:process.env.CLOUD_NAME,
+    api_key:process.env.CLOUD_API_KEY,
+    api_secret:process.env.CLOUD_API_SECRET,
+});
+
+
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: {
+    folder: 'airbnb_DEV',
+    allowerdFormats: ["png" , "jpg" , "jpeg"],
+  },
+});
+
+
+module.exports ={
+    cloudinary,
+    storage,
+};
+
